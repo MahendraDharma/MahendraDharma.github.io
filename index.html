@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahendra Dharma Putra, software portfolio</title>
+<meta name="description" content="Web backends in Python, run on my own Linux server. Projects by Mahendra Dharma Putra, mechanical engineering student at Universitas Indonesia.">
+<meta property="og:title" content="Mahendra Dharma Putra, software portfolio">
+<meta property="og:description" content="Web backends in Python, run on my own Linux server.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4fb8'/%3E%3Cpath d='M8 23V10l8 8 8-8v13' fill='none' stroke='white' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="wrap intro">
+  <h1>Mahendra Dharma Putra</h1>
+  <p class="lead">I build web backends in Python and run them on a Linux server I look after myself.</p>
+  <p>I am a final-year mechanical engineering student at Universitas Indonesia, graduating in January 2027 and moving into software engineering. I spent the summer of 2026 as a visiting research student at Tohoku University in Japan.</p>
+  <p class="links">
+    <a href="https://github.com/MahendraDharma">GitHub</a>
+    <a href="https://www.linkedin.com/in/mahendradharmaputra/">LinkedIn</a>
+    <a href="mailto:mahendradharmaputra20@gmail.com">Email</a>
+  </p>
+</header>
+
+<main id="work">
+  <article class="wrap feature">
+    <a class="shot" href="https://victus.tail05ccdb.ts.net/godan/"><img src="img/godan.jpg" width="1600" height="1000" alt="Godan home page: a bullet train passing Kyoto landmarks in the snow"></a>
+    <div class="split">
+      <div>
+        <h2>Godan</h2>
+        <p class="stack">Python, SQLite, JavaScript</p>
+        <p>A web app for practising Japanese, from JLPT N5 to N1. I built it while studying for the exam myself. Learners finish exercises to travel by train through 100 Japanese cities.</p>
+        <p class="links"><a href="https://victus.tail05ccdb.ts.net/godan/">Open Godan</a> <span class="note">Interface in Indonesian</span></p>
+      </div>
+      <div>
+        <h3>On the server</h3>
+        <ul>
+          <li>Accounts, progress sync, friends, weekly leagues and web push reminders.</li>
+          <li>Passwords hashed with scrypt, login attempts limited per address and per account, and Google login.</li>
+          <li>SQLite in WAL mode with a single writer at a time, so a failed update rolls back completely.</li>
+          <li>165 automated checks on a temporary database, plus a load-test script that simulates 1,000 users.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="wrap project">
+    <div>
+      <h2>Order recap for a small shop</h2>
+      <p class="stack">Python, SQLite, Docker, nginx</p>
+      <p>A personal-shopping business run by someone close to me needed one list of what to buy and for whom. This tool imports orders from Excel or CSV, tracks what has been picked, and exports the result back to Excel.</p>
+      <p>If a phone loses its connection and sends the same update twice, the server applies it only once. That makes retrying safe.</p>
+      <p class="links"><a href="https://relovemarket.tail05ccdb.ts.net/">See the public catalogue</a> <span class="note">The recap tool needs a login</span></p>
+    </div>
+    <div class="flow" role="img" aria-label="Request path: the browser reaches nginx through Tailscale. nginx serves the catalogue to everyone, and passes recap requests to the Python API only after login. The API stores data in SQLite. A watchdog checks the containers every two minutes.">
+      <span>Browser</span>
+      <span>Tailscale</span>
+      <span><b>nginx</b>catalogue for everyone, recap after login</span>
+      <span><b>Python API</b>health check, idempotent updates</span>
+      <span><b>SQLite</b>rolling backups</span>
+      <em>A watchdog checks the containers every two minutes and restarts them when they fail.</em>
+    </div>
+  </article>
+
+  <article class="wrap project">
+    <div>
+      <h2>ProjectFit</h2>
+      <p class="stack">Flutter, Python, GitHub Actions</p>
+      <p>A health app that reads WHOOP and Garmin data on the phone itself. It is my modified version of the open-source project <a href="https://github.com/OpenStrap">OpenStrap</a>, released under AGPL-3.0.</p>
+      <p>I added a personal archive server in Python. The phone removes its own copy of old data only after the server has confirmed the checksum, so an interrupted upload does not cost any data.</p>
+      <p class="links"><a href="https://mahendradharma.github.io/ProjectFit/">Visit the site</a> <a href="https://github.com/MahendraDharma/ProjectFit">Source code</a></p>
+    </div>
+    <a class="shot" href="https://mahendradharma.github.io/ProjectFit/"><img src="img/projectfit.jpg" width="1600" height="1000" loading="lazy" alt="ProjectFit website: Your WHOOP and Garmin data, computed on your phone"></a>
+  </article>
+
+  <section class="wrap pair">
+    <article>
+      <h2>ProjectStream</h2>
+      <p class="stack">FastAPI, Docker, GitHub Actions</p>
+      <p>A personal media server for my own video files and public-domain films, with search, a watchlist and seekable streaming. Tests run on every push.</p>
+      <p class="links"><a href="https://github.com/MahendraDharma/ProjectStream">Source code</a></p>
+    </article>
+    <article>
+      <h2>The server behind it</h2>
+      <p class="stack">Ubuntu, Docker Compose, systemd</p>
+      <p>Godan and the shop run on one laptop at home, along with the rest of my services: 11 containers in total, with uptime monitoring and remote access through Tailscale.</p>
+    </article>
+  </section>
+
+  <section class="wrap research">
+    <h2>Before software</h2>
+    <p>For my final-year research I ran 156 molecular dynamics simulations of tiny droplets hitting hot copper, and checked the model against published studies to within 10%. That work took me to the Institute of Fluid Science at Tohoku University from June to August 2026.</p>
+    <dl>
+      <div><dt>BRIN, Indonesia’s national research agency</dt><dd>CO₂-capture equipment design and flow simulation, 2026</dd></div>
+      <div><dt>BRI Danareksa Sekuritas</dt><dd>Risk data processing, 2026</dd></div>
+      <div><dt>Pertamina RU VI Balongan</dt><dd>Vibration analysis of pumps and turbines, 2025</dd></div>
+      <div><dt>UI Motorsport</dt><dd>Aerodynamics for an electric racing motorcycle, 2023 to 2025</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <h2>Get in touch</h2>
+  <p><a href="mailto:mahendradharmaputra20@gmail.com">mahendradharmaputra20@gmail.com</a></p>
+  <p>I speak Indonesian, English and some Japanese (JLPT N4).</p>
+  <p class="note">I use AI coding tools in my projects, and I test and study what they produce.</p>
+</footer>
+</body>
+</html>
