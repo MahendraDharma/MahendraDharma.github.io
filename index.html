@@ -1,113 +1,421 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mahendra Dharma Putra, software portfolio</title>
-<meta name="description" content="Web backends in Python, run on my own Linux server. Projects by Mahendra Dharma Putra, mechanical engineering student at Universitas Indonesia.">
-<meta property="og:title" content="Mahendra Dharma Putra, software portfolio">
-<meta property="og:description" content="Web backends in Python, run on my own Linux server.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahendra Dharma Putra</title>
+<meta name="description" content="Mechanical engineering student at Universitas Indonesia who builds web and iPhone apps and runs them on a home server.">
+<meta property="og:title" content="Mahendra Dharma Putra">
+<meta property="og:description" content="Mechanical engineering student at Universitas Indonesia who builds web and iPhone apps and runs them on a home server.">
 <meta property="og:type" content="website">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4fb8'/%3E%3Cpath d='M8 23V10l8 8 8-8v13' fill='none' stroke='white' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta property="og:image" content="https://mahendradharma.github.io/img/godan.jpg">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Ctext x='15' y='22' font-family='Arial' font-size='17' fill='%23edeef0' text-anchor='middle'%3Em%3C/text%3E%3Ccircle cx='24' cy='23' r='3' fill='%2330d158'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans-500.ttf);font-weight:500 600;font-display:swap}
+@font-face{font-family:"DM Sans Display";src:url(fonts/DMSansDisplay-500.ttf);font-weight:500;font-display:swap}
+:root{--deep:#08090a;--bg:#0d0e10;--card:#141518;--raised:#1d1f23;--line:rgba(237,238,240,.08);--line2:rgba(237,238,240,.16);--ink:#edeef0;--ink2:#a9adb5;--ink3:#8a8e97;--accent:#30d158;--accent-ink:#04200d;--ease:cubic-bezier(.22,1,.36,1);
+ --font:"DM Sans",-apple-system,system-ui,sans-serif;--display:"DM Sans Display","DM Sans",-apple-system,sans-serif;--rule:var(--line);--off:#26282d;--off-ink:var(--ink2);--on:#1f8a4c}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.08}
+.muted{color:var(--ink2)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(13,14,16,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500}
+.mark{position:relative;width:30px;height:30px;border-radius:9px;background:var(--raised);border:1px solid var(--line2);display:grid;place-items:center;font:500 17px/1 var(--display);padding-bottom:3px}
+.mark i{position:absolute;right:5px;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+nav ul{display:flex;gap:24px;margin-left:auto}
+nav ul a{color:var(--ink2);text-decoration:none;font-size:15px}nav ul a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:11px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line2);background:var(--raised);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#2a2c31}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 8px 30px -8px rgba(48,209,88,.55)}
+.btn.primary:hover{background:#45dc6b}
+.btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:9px}
+.btn svg{width:17px;height:17px}
+
+/* hero */
+.hero{position:relative;overflow:clip;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:900px;background:radial-gradient(closest-side,rgba(123,108,255,.20),transparent 70%),radial-gradient(closest-side at 70% 60%,rgba(48,209,88,.14),transparent 70%);pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:min(760px,calc(100svh - 64px));padding-top:72px;padding-bottom:72px}
+h1{font-size:clamp(42px,5.4vw,72px);margin-bottom:24px;max-width:11em}
+h1 em{font-style:normal;color:var(--ink3)}
+.lead{font-size:19px;color:var(--ink2);max-width:30em;margin-bottom:34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.where{margin-top:30px;font-size:14px;color:var(--ink3);display:flex;align-items:center;gap:10px}
+.where b{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(48,209,88,.15);flex:none}
+
+.fan{position:relative;height:600px;perspective:1600px}
+.fan .stage{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.ph{grid-area:1/1;position:relative;width:200px;border-radius:34px;padding:7px;background:#1b1c20;border:1px solid var(--line2);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 70px -10px var(--g);transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--r)) translateZ(var(--z));transition:transform .7s var(--ease)}
+.ph img{width:100%;aspect-ratio:750/1350;object-fit:cover;object-position:top;border-radius:27px}
+.ph:nth-child(1){--x:-188px;--y:30px;--r:-9deg;--z:-60px;--g:rgba(123,108,255,.45)}
+.ph:nth-child(2){--x:-66px;--y:-10px;--r:-3deg;--z:0px;--g:rgba(48,209,88,.40)}
+.ph:nth-child(3){--x:66px;--y:-10px;--r:3deg;--z:0px;--g:rgba(90,200,250,.40)}
+.ph:nth-child(4){--x:188px;--y:30px;--r:9deg;--z:-60px;--g:rgba(255,59,107,.42)}
+.fan:hover .ph:nth-child(1){--x:-200px}.fan:hover .ph:nth-child(4){--x:200px}
+.fan:hover .ph:nth-child(2){--x:-72px;--y:-20px}.fan:hover .ph:nth-child(3){--x:72px;--y:-20px}
+.swipe{display:none;margin:-30px 0 0;font-size:13px;color:var(--ink3);text-align:center}
+.ph span{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-size:13px;color:var(--ink3);white-space:nowrap}
+
+/* entrance */
+.js .rise{opacity:0;transform:translateY(18px)}
+.js .ready .rise,.js .rise.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .ph{opacity:0;transform:translateX(0) translateY(60px) rotate(0) translateZ(-200px)}
+.js .ready .ph{opacity:1;transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--r)) translateZ(var(--z));transition:transform 1.2s var(--ease),opacity .8s}
+.js .ready .ph:nth-child(2),.js .ready .ph:nth-child(3){transition-delay:.08s}.js .ready .ph:nth-child(1),.js .ready .ph:nth-child(4){transition-delay:.18s}
+
+/* facts strip */
+.facts{border-bottom:1px solid var(--line)}
+.facts ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts li{padding:26px 24px;border-left:1px solid var(--line)}.facts li:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:500 30px/1.1 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.facts span{font-size:14px;color:var(--ink2)}
+.facts b span{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+
+/* sections */
+section.s{padding:120px 0 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+h2{font-size:clamp(34px,3.8vw,52px)}
+.head p{max-width:26em;color:var(--ink2)}
+
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{--c:123,108,255;position:relative;grid-column:span 3;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px circle at var(--mx,50%) var(--my,0%),rgba(var(--c),.16),transparent 45%);opacity:.7;transition:opacity .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(var(--c),.75),transparent 50%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}.card:hover::before{opacity:1}
+.card .txt{padding:36px 36px 28px}
+.card h3{font-size:30px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.card h3 .ic{width:34px;height:34px;border-radius:10px;flex:none;background:rgb(var(--c));display:grid;place-items:center}
+.ph span img.lg{width:16px;height:16px;aspect-ratio:auto;border-radius:4px;display:inline-block;vertical-align:-3px;margin-right:6px;box-shadow:none;border:0}
+.card h3 .ic.logo{background:none;overflow:hidden;box-shadow:0 6px 18px -6px rgba(var(--c),.7)}.card h3 .ic.logo img{width:100%;height:100%;display:block}
+.card h3 .ic svg{width:19px;height:19px;stroke:#0b0c0e;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--ink2);max-width:36em}.card p+p{margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.tags li{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.links small{color:var(--ink3);font-size:14px}
+.shotwrap{margin-top:auto;padding:0 36px;position:relative}
+.shot{width:100%;border-radius:14px 14px 0 0;border:1px solid var(--line2);border-bottom:0;box-shadow:0 -10px 60px -20px rgba(var(--c),.5);transform:translateY(14px);transition:transform .6s var(--ease)}
+.card:hover .shot{transform:translateY(0)}
+.wide{grid-column:span 6;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.wide .shotwrap{padding:44px 0 0 0;margin:0}
+.wide .shot{border-radius:14px 0 0 0;border-right:0}
+.wide .mini{position:absolute;left:-40px;bottom:-30px;width:150px;border-radius:24px;padding:5px;background:#1b1c20;border:1px solid var(--line2);box-shadow:0 30px 60px -10px rgba(0,0,0,.8);transition:transform .6s var(--ease)}
+.wide .mini img{border-radius:19px}
+.wide:hover .mini{transform:translateY(-10px)}
+.c-godan{--c:123,108,255}.c-fit{--c:48,209,88}.c-music{--c:255,59,107}.c-saku{--c:90,200,250}.c-recap{--c:255,179,64}.c-stream{--c:255,138,61}.c-srv{--c:180,190,200}
+.small{grid-column:span 2}.small .txt{padding:30px}
+.small h3{font-size:24px}
+.demo{margin:0 30px 30px;padding:6px 18px 18px;border-radius:16px;background:var(--deep);border:1px solid var(--line)}
+.demo li{font-size:15px}.demo #log{font-size:14px;color:var(--ink3)}
+.rack{margin:0 30px 30px;display:grid;gap:6px}
+.rack li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);padding:9px 12px;border-radius:10px;background:var(--deep);border:1px solid var(--line)}
+.rack li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2.4s infinite}
+.rack li:nth-child(2)::before{animation-delay:.6s}.rack li:nth-child(3)::before{animation-delay:1.2s}.rack li:nth-child(4)::before{animation-delay:1.8s}
+@keyframes blink{50%{opacity:.35}}
+
+/* experience */
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:60px}
+.exp .intro{position:sticky;top:110px;align-self:start}.exp .intro p{color:var(--ink2);margin-top:18px;max-width:24em}
+.rows li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows time{color:var(--ink3);font-size:15px;padding-top:2px}
+.rows b{display:block;font-weight:500;font-size:18px}
+.rows span{color:var(--ink2);font-size:15px}
+.flag{display:inline-block;margin-left:8px;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--ink2);vertical-align:2px}
+
+/* contact */
+.end{margin-top:120px;border-top:1px solid var(--line);position:relative;overflow:clip}
+.end::before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgba(48,209,88,.16),transparent 70%);pointer-events:none}
+.end .w{position:relative;padding-top:110px;padding-bottom:70px;text-align:center}
+.end h2{font-size:clamp(40px,5vw,68px);margin-bottom:18px}
+.end p{color:var(--ink2);max-width:34em;margin:0 auto 32px}
+.end .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;padding-top:26px;padding-bottom:26px}
+
+/* ---- motion ---- */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:30;background:linear-gradient(90deg,#7b6cff,var(--accent),#5ac8fa);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.hero::before{animation:aurora 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;width:620px;height:620px;right:-120px;bottom:-260px;background:radial-gradient(closest-side,rgba(255,59,107,.13),transparent 70%);pointer-events:none;animation:aurora2 20s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,4%) scale(1.08)}100%{transform:translate(4%,-3%) scale(.96)}}
+@keyframes aurora2{0%{transform:translate(0,0)}100%{transform:translate(-30%,-25%)}}
+.js h1 .wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.35em)}
+.js .ready h1 .wd{opacity:1;filter:none;transform:none;transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d)}
+.js .ready .ph{animation:bob 6s ease-in-out infinite;animation-delay:calc(1.4s + var(--b,0s))}
+.ph:nth-child(1){--b:0s}.ph:nth-child(2){--b:-1.5s}.ph:nth-child(3){--b:-3s}.ph:nth-child(4){--b:-4.5s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.where b{animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}80%,100%{box-shadow:0 0 0 10px rgba(48,209,88,0)}}
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font:500 22px var(--display);color:var(--ink3);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.js .card.rise{transform:translateY(34px) scale(.97)}
+.js .card.rise.in{transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .grid .card.rise.in:nth-child(even){transition-delay:.08s}
+.card .ic{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.card:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.js .card .ic{transform:scale(0)}.js .card.in .ic{transform:none;transition:transform .7s cubic-bezier(.3,1.7,.5,1) .25s}
+.js .card.in:hover .ic{transform:rotate(-8deg) scale(1.12);transition-delay:0s}
+.shot,.wide .mini{translate:0 var(--py,0px)}
+.rows{position:relative;padding-left:30px}
+.rows::before,.rows::after{content:"";position:absolute;left:5px;top:0;width:2px;bottom:0;background:var(--line2);border-radius:2px}
+.rows::after{background:linear-gradient(var(--accent),#5ac8fa);transform-origin:0 0;transform:scaleY(var(--tl,0))}
+.rows li{position:relative}
+.rows li::before{content:"";position:absolute;left:-30px;top:29px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:background .4s,border-color .4s,box-shadow .4s}
+.rows li.lit::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(48,209,88,.15)}
+.end h2{background:linear-gradient(100deg,var(--ink) 30%,#9fe8b4 45%,#a99cff 55%,var(--ink) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite 2s}
+@keyframes shine{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+.rack li{opacity:.4;transition:opacity .4s}.rack li.on{opacity:1}
+@media(max-width:640px){.js .ready .ph{animation:none}.fan.nudge .stage{animation:nudge 1.4s var(--ease) .6s 1}.marquee span{font-size:18px;gap:30px}.marquee .track{gap:30px}}
+@keyframes nudge{30%{translate:-46px 0}100%{translate:0 0}}
+
+/* experience photos */
+.pic{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pic::before{content:"";position:absolute;inset:-20px;background:var(--im) center/cover;filter:blur(22px) brightness(.55)}
+.pic img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.pic figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(13,14,16,.72);backdrop-filter:blur(8px);color:var(--ink)}
+.album{position:relative;margin-top:34px;aspect-ratio:5/4;max-width:440px}
+.album .pic{position:absolute;inset:0;opacity:0;transform:scale(1.04) rotate(1.5deg);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.album .pic.on{opacity:1;transform:none}
+.album .pic img{transition:transform 6s ease-out}.album .pic.on img{transform:scale(1.05)}
+.rows .pic{display:none}
+.rows li[data-ph]{cursor:default}
+@media(max-width:1040px){.album{display:none}.rows .pic{display:block;grid-column:1/-1;aspect-ratio:4/3.4;margin-top:14px}.rows li[data-ph]>div{min-width:0}}
+
+/* ---- motion, round 2 ---- */
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(48,209,88,.10),rgba(123,108,255,.06) 55%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .5s;will-change:transform}
+.glow.on{opacity:1}
+nav{transition:box-shadow .4s,background .4s}nav.scrolled{box-shadow:0 10px 40px -12px rgba(0,0,0,.8);background:rgba(13,14,16,.9)}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav ul a:hover::after,nav ul a.cur::after{transform:scaleX(1);transform-origin:left}nav ul a.cur{color:var(--ink)}
+.btn{transition:background .2s,translate .35s var(--ease),transform .15s}
+.js h2 .ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js h2 .ln>span{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ease) .05s}
+.js h2.in .ln>span{transform:none}
+.js .card .shot{clip-path:inset(0 0 100% 0 round 14px 14px 0 0)}
+.js .card.in .shot{clip-path:inset(0 0 0 0 round 14px 14px 0 0);transition:clip-path 1.2s var(--ease) .25s,transform .6s var(--ease)}
+.js .wide .mini{opacity:0;rotate:-8deg;scale:.85}
+.js .wide.in .mini{opacity:1;rotate:0deg;scale:1;transition:opacity .8s var(--ease) .6s,rotate 1s cubic-bezier(.3,1.5,.5,1) .6s,scale 1s cubic-bezier(.3,1.5,.5,1) .6s,transform .5s var(--ease)}
+.card.tilt{transition:transform .25s ease-out!important;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important}
+.js .rows li.rise{transform:translateX(40px)}
+.js .rows li.rise.in{transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .rows li.rise:nth-child(2){transition-delay:.06s}.js .rows li.rise:nth-child(3){transition-delay:.12s}.js .rows li.rise:nth-child(4){transition-delay:.18s}
+.hero .w>:first-child{translate:0 calc(var(--hs,0)*60px)}
+.fan{translate:0 calc(var(--hs,0)*-90px);scale:calc(1 - var(--hs,0)*.08);opacity:calc(1 - var(--hs,0)*.6)}
+.end{position:relative;overflow:clip;isolation:isolate}.end .w{position:relative;z-index:1}
+.dots{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.dots i{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0;animation:float 11s linear infinite}
+.dots i:nth-child(3n){background:#7b6cff}.dots i:nth-child(4n){background:#5ac8fa;width:4px;height:4px}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.55}100%{transform:translateY(-520px) translateX(30px);opacity:0}}
+@media(max-width:1040px){.glow{display:none}}
+@media(max-width:640px){.fan{translate:none;scale:none;opacity:1}.hero .w>:first-child{translate:none}}
+@media (prefers-reduced-motion:reduce){.glow,.dots{display:none}.js .card .shot{clip-path:none}.js .wide .mini{opacity:1;rotate:none;scale:none}.js h2 .ln>span{transform:none}.js .rows li.rise{transform:none}.fan,.hero .w>:first-child{translate:none;scale:none;opacity:1}}
+
+@media(max-width:1040px){
+ .hero .w{grid-template-columns:1fr;min-height:0;padding-top:56px}
+ .fan{height:470px;margin-top:10px}
+ .ph{width:170px;border-radius:28px}.ph img{border-radius:22px}
+ .ph:nth-child(1){--x:-190px}.ph:nth-child(2){--x:-64px}.ph:nth-child(3){--x:64px}.ph:nth-child(4){--x:190px}
+ .facts ul{grid-template-columns:repeat(2,1fr)}.facts li:nth-child(3){border-left:0;padding-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}
+ .card,.small{grid-column:span 6}.wide{grid-template-columns:1fr}.wide .shotwrap{padding:0 36px}.wide .shot{border-radius:14px 14px 0 0;border-right:1px solid var(--line2)}.wide .mini{display:none}
+ .exp{grid-template-columns:1fr;gap:30px}.exp .intro{position:static}
+}
+@media(max-width:640px){
+ body{font-size:16px}.w{padding:0 20px}
+ nav ul{display:none}nav .btn{margin-left:auto}.sur{display:none}
+ .lead{font-size:17px}.hero .w{padding-bottom:28px}
+ .fan{height:auto;perspective:none;margin:8px -20px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fan::-webkit-scrollbar{display:none}
+ .fan .stage{position:static;display:flex;gap:16px;width:max-content;padding:10px 20px 40px;transform:none}
+ .ph,.js .ph,.js .ready .ph,.fan:hover .ph{width:min(58vw,230px);border-radius:28px;padding:6px;scroll-snap-align:center;transform:none!important;opacity:1;box-shadow:0 24px 50px -16px rgba(0,0,0,.8),0 0 40px -12px var(--g)}.ph img{border-radius:22px}
+ .ph span{display:block;bottom:-30px}
+ .swipe{display:block}
+ .ph:nth-child(1){--x:-118px;--y:24px}.ph:nth-child(2){--x:-40px}.ph:nth-child(3){--x:40px}.ph:nth-child(4){--x:118px;--y:24px}
+ .facts li{padding:20px 14px}.facts li:nth-child(odd){padding-left:0}.facts b{font-size:24px}
+ section.s{padding-top:84px}.head{display:block}.head p{margin-top:12px}
+ .card .txt{padding:26px 22px 22px}.shotwrap,.wide .shotwrap{padding:0 22px}.card h3{font-size:25px}
+ .demo,.rack{margin:0 22px 22px}
+ .rows li{grid-template-columns:1fr;gap:4px}
+ footer .w{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.js .rise,.js .ph{opacity:1;transform:translateX(var(--x,0)) translateY(var(--y,0)) rotate(var(--r,0)) translateZ(var(--z,0))}.js .rise{transform:none}.shot{transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<div class="progress" id="prog" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
+<nav><div class="w"><a class="me" href="#top"><span class="mark" aria-hidden="true">m<i></i></span><span>Mahendra<span class="sur"> Dharma Putra</span></span></a>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn sm" href="mailto:mahendradharmaputra20@gmail.com">Email me</a></div></nav>
 
-<header class="wrap intro">
-  <h1>Mahendra Dharma Putra</h1>
-  <p class="lead">I build web backends in Python and run them on a Linux server I look after myself.</p>
-  <p>I am a final-year mechanical engineering student at Universitas Indonesia, graduating in January 2027 and moving into software engineering. I spent the summer of 2026 as a visiting research student at Tohoku University in Japan.</p>
-  <p class="links">
-    <a href="https://github.com/MahendraDharma">GitHub</a>
-    <a href="https://www.linkedin.com/in/mahendradharmaputra/">LinkedIn</a>
-    <a href="mailto:mahendradharmaputra20@gmail.com">Email</a>
-  </p>
-</header>
+<main id="top">
+<header class="hero" id="hero"><div class="w">
+ <div>
+  <h1 class="rise">I build apps, then keep them running <em>on my own server.</em></h1>
+  <p class="lead rise">I study mechanical engineering at Universitas Indonesia. On the side I make web and iPhone apps: a Japanese study app, a health app, a music player and a money tracker. Most of them run on a laptop at home.</p>
+  <div class="ctas rise"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="https://github.com/MahendraDharma"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="btn" href="https://www.linkedin.com/in/mahendradharmaputra/">LinkedIn</a></div>
+  <p class="where rise"><b aria-hidden="true"></b>Graduating in January 2027. Open to internships and graduate roles.</p>
+ </div>
+ <div class="fan" id="fan" aria-hidden="true"><div class="stage" id="stage">
+  <div class="ph"><img src="img/godan-phone.jpg?v=2" alt=""><span><img class="lg" src="logo/godan.svg" alt="">Godan</span></div>
+  <div class="ph"><img src="img/projectfit-phone.jpg" alt=""><span><img class="lg" src="logo/projectfit.svg" alt="">ProjectFit</span></div>
+  <div class="ph"><img src="img/saku-phone.jpg" alt=""><span><img class="lg" src="logo/saku.png" alt="">Saku</span></div>
+  <div class="ph"><img src="img/projectmusic-phone.jpg" alt=""><span><img class="lg" src="logo/projectmusic.svg" alt="">ProjectMusic</span></div>
+ </div></div>
+ <p class="swipe" aria-hidden="true">Swipe to see all four apps</p>
+</div></header>
 
-<main id="work">
-  <article class="wrap feature">
-    <a class="shot" href="https://victus.tail05ccdb.ts.net/godan/"><img src="img/godan.jpg" width="1600" height="1000" alt="Godan home page: a bullet train passing Kyoto landmarks in the snow"></a>
-    <div class="split">
-      <div>
-        <h2>Godan</h2>
-        <p class="stack">Python, SQLite, JavaScript</p>
-        <p>A web app for practising Japanese, from JLPT N5 to N1. I built it while studying for the exam myself. Learners finish exercises to travel by train through 100 Japanese cities.</p>
-        <p class="links"><a href="https://victus.tail05ccdb.ts.net/godan/">Open Godan</a> <span class="note">Interface in Indonesian</span></p>
-      </div>
-      <div>
-        <h3>On the server</h3>
-        <ul>
-          <li>Accounts, progress sync, friends, weekly leagues and web push reminders.</li>
-          <li>Passwords hashed with scrypt, login attempts limited per address and per account, and Google login.</li>
-          <li>SQLite in WAL mode with a single writer at a time, so a failed update rolls back completely.</li>
-          <li>165 automated checks on a temporary database, plus a load-test script that simulates 1,000 users.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
+<div class="facts"><div class="w"><ul>
+ <li class="rise"><b><span data-n="6">6</span> projects</b><span>web, iPhone and server apps</span></li>
+ <li class="rise"><b><span data-n="11">11</span></b><span>Docker containers on one home laptop</span></li>
+ <li class="rise"><b><span data-n="229">229</span></b><span>automated tests across Godan and Saku</span></li>
+ <li class="rise"><b>About N3</b><span>Japanese, plus Indonesian and English</span></li>
+</ul></div></div>
+<div class="marquee" aria-label="Tools I use: Python, SQLite, JavaScript, Swift, SwiftUI, FastAPI, Flutter, Docker, Ubuntu, nginx, Tailscale, GitHub Actions, LAMMPS"><div class="track" aria-hidden="true"><span>Python</span><span>SQLite</span><span>JavaScript</span><span>Swift</span><span>SwiftUI</span><span>FastAPI</span><span>Flutter</span><span>Docker</span><span>Ubuntu</span><span>nginx</span><span>Tailscale</span><span>GitHub Actions</span><span>LAMMPS</span><span>Python</span><span>SQLite</span><span>JavaScript</span><span>Swift</span><span>SwiftUI</span><span>FastAPI</span><span>Flutter</span><span>Docker</span><span>Ubuntu</span><span>nginx</span><span>Tailscale</span><span>GitHub Actions</span><span>LAMMPS</span></div></div>
 
-  <article class="wrap project">
-    <div>
-      <h2>Order recap for a small shop</h2>
-      <p class="stack">Python, SQLite, Docker, nginx</p>
-      <p>A personal-shopping business run by someone close to me needed one list of what to buy and for whom. This tool imports orders from Excel or CSV, tracks what has been picked, and exports the result back to Excel.</p>
-      <p>If a phone loses its connection and sends the same update twice, the server applies it only once. That makes retrying safe.</p>
-      <p class="links"><a href="https://relovemarket.tail05ccdb.ts.net/">See the public catalogue</a> <span class="note">The recap tool needs a login</span></p>
-    </div>
-    <div class="flow" role="img" aria-label="Request path: the browser reaches nginx through Tailscale. nginx serves the catalogue to everyone, and passes recap requests to the Python API only after login. The API stores data in SQLite. A watchdog checks the containers every two minutes.">
-      <span>Browser</span>
-      <span>Tailscale</span>
-      <span><b>nginx</b>catalogue for everyone, recap after login</span>
-      <span><b>Python API</b>health check, idempotent updates</span>
-      <span><b>SQLite</b>rolling backups</span>
-      <em>A watchdog checks the containers every two minutes and restarts them when they fail.</em>
-    </div>
-  </article>
+<section class="s" id="projects"><div class="w">
+ <div class="head"><h2 class="rise">Projects</h2><p class="rise">Each one started from a problem I or someone close to me had. The pictures are the real front pages.</p></div>
+ <div class="grid">
 
-  <article class="wrap project">
-    <div>
-      <h2>ProjectFit</h2>
-      <p class="stack">Flutter, Python, GitHub Actions</p>
-      <p>A health app that reads WHOOP and Garmin data on the phone itself. It is my modified version of the open-source project <a href="https://github.com/OpenStrap">OpenStrap</a>, released under AGPL-3.0.</p>
-      <p>I added a personal archive server in Python. The phone removes its own copy of old data only after the server has confirmed the checksum, so an interrupted upload does not cost any data.</p>
-      <p class="links"><a href="https://mahendradharma.github.io/ProjectFit/">Visit the site</a> <a href="https://github.com/MahendraDharma/ProjectFit">Source code</a></p>
-    </div>
-    <a class="shot" href="https://mahendradharma.github.io/ProjectFit/"><img src="img/projectfit.jpg" width="1600" height="1000" loading="lazy" alt="ProjectFit website: Your WHOOP and Garmin data, computed on your phone"></a>
-  </article>
+  <article class="card wide c-godan rise"><div class="txt">
+   <h3><span class="ic logo"><img src="logo/godan.svg" alt="" width="34" height="34"></span>Godan</h3>
+   <p>A web app for practising Japanese from JLPT N5 to N1. I built it while studying for the exam myself. Finish the exercises and a train carries you through 100 Japanese cities.</p>
+   <p>Accounts, progress sync and weekly leagues run on Python and SQLite, with scrypt passwords, rate limits and 165 automated checks.</p>
+   <ul class="tags"><li>Python</li><li>SQLite</li><li>JavaScript</li><li>English and Indonesian</li></ul>
+   <div class="links"><a class="btn primary sm" href="https://victus.tail05ccdb.ts.net/godan/?bhs=en">Open Godan</a></div>
+  </div><div class="shotwrap"><img class="shot" src="img/godan.jpg?v=2" width="1600" height="856" alt="Godan front page: Study for the JLPT, one city at a time" loading="lazy"><div class="mini"><img src="img/godan-phone.jpg?v=2" width="750" height="1350" alt="" loading="lazy"></div></div></article>
 
-  <section class="wrap pair">
-    <article>
-      <h2>ProjectStream</h2>
-      <p class="stack">FastAPI, Docker, GitHub Actions</p>
-      <p>A personal media server for my own video files and public-domain films, with search, a watchlist and seekable streaming. Tests run on every push.</p>
-      <p class="links"><a href="https://github.com/MahendraDharma/ProjectStream">Source code</a></p>
-    </article>
-    <article>
-      <h2>The server behind it</h2>
-      <p class="stack">Ubuntu, Docker Compose, systemd</p>
-      <p>Godan and the shop run on one laptop at home, along with the rest of my services: 11 containers in total, with uptime monitoring and remote access through Tailscale.</p>
-    </article>
-  </section>
+  <article class="card c-fit rise"><div class="txt">
+   <h3><span class="ic logo"><img src="logo/projectfit.svg" alt="" width="34" height="34"></span>ProjectFit</h3>
+   <p>A phone app that reads WHOOP and Garmin data and works out recovery, sleep and strain on the phone itself. It is my modified version of the open-source OpenStrap.</p>
+   <p>I added an archive server in Python. The phone deletes old data only after the server confirms the checksum.</p>
+   <ul class="tags"><li>Flutter</li><li>Python</li><li>Bluetooth</li></ul>
+   <div class="links"><a class="btn sm" href="https://mahendradharma.github.io/ProjectFit/">Visit the site</a><a class="btn sm" href="https://github.com/MahendraDharma/ProjectFit">Read the code</a></div>
+  </div><div class="shotwrap"><img class="shot" src="img/projectfit.jpg?v=2" width="1600" height="1000" alt="ProjectFit front page: your WHOOP and Garmin data, computed on your phone" loading="lazy"></div></article>
 
-  <section class="wrap research">
-    <h2>Before software</h2>
-    <p>For my final-year research I ran 156 molecular dynamics simulations of tiny droplets hitting hot copper, and checked the model against published studies to within 10%. That work took me to the Institute of Fluid Science at Tohoku University from June to August 2026.</p>
-    <dl>
-      <div><dt>BRIN, Indonesia’s national research agency</dt><dd>CO₂-capture equipment design and flow simulation, 2026</dd></div>
-      <div><dt>BRI Danareksa Sekuritas</dt><dd>Risk data processing, 2026</dd></div>
-      <div><dt>Pertamina RU VI Balongan</dt><dd>Vibration analysis of pumps and turbines, 2025</dd></div>
-      <div><dt>UI Motorsport</dt><dd>Aerodynamics for an electric racing motorcycle, 2023 to 2025</dd></div>
-    </dl>
-  </section>
+  <article class="card c-music rise"><div class="txt">
+   <h3><span class="ic logo"><img src="logo/projectmusic.svg" alt="" width="34" height="34"></span>ProjectMusic</h3>
+   <p>A free music player that runs in the browser. I made it because music apps kept getting heavier on older phones. No account, no ads, no framework.</p>
+   <p>It has synced lyrics, fades between songs, and learns what you like on the device itself.</p>
+   <ul class="tags"><li>JavaScript</li><li>Python</li><li>Installable web app</li></ul>
+   <div class="links"><a class="btn sm" href="https://mahendradharma.github.io/ProjectMusic/">Open the player</a><a class="btn sm" href="https://github.com/MahendraDharma/ProjectMusic">Read the code</a></div>
+  </div><div class="shotwrap"><img class="shot" src="img/projectmusic.jpg?v=2" width="1600" height="1000" alt="ProjectMusic front page: your music, on your own server" loading="lazy"></div></article>
+
+  <article class="card wide c-saku rise"><div class="txt">
+   <h3><span class="ic logo"><img src="logo/saku.png" alt="" width="34" height="34"></span>Saku</h3>
+   <p>An iPhone app that keeps track of money across Indonesian banks, e-wallets and PayLater. A Shortcuts automation passes each payment notification to the app, which reads the amount, the direction and the shop, and records it.</p>
+   <p>Transfers between your own accounts are matched so they are not counted twice, and PayLater instalments get reminders before they are due. The core logic has 64 automated tests.</p>
+   <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li></ul>
+   <div class="links"><a class="btn primary sm" href="https://mahendradharma.github.io/Saku/?lang=en">See the app page</a><a class="btn sm" href="https://github.com/MahendraDharma/Saku">Read the code</a><small>Not on the App Store yet. The page shows how to install it from the code. Shown with demo data.</small></div>
+  </div><div class="shotwrap"><img class="shot" src="img/saku.jpg" width="1600" height="1000" alt="Saku home screen on an iPhone, with demo accounts" loading="lazy"></div></article>
+
+  <article class="card small c-recap rise"><div class="txt">
+   <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>Order recap</h3>
+   <p>Turns a small shop’s Excel orders into one shopping list and tracks what has been picked. Sending the same update twice changes nothing. Try it.</p>
+  </div><div class="demo"><ul><li>Lip tint <span id="state">Not picked</span></li><li>Sunscreen <span>Not picked</span></li><li>Face mist <span class="on">Picked</span></li></ul><button class="btn sm" id="send">Mark lip tint picked</button><p id="log" aria-live="polite">Example data. Nothing sent yet.</p></div></article>
+
+  <article class="card small c-srv rise"><div class="txt">
+   <h3><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span>Home server</h3>
+   <p>One Ubuntu laptop runs my apps in 11 Docker containers. A watchdog checks the shop every two minutes and restarts it when it fails.</p>
+  </div><ul class="rack"><li>Godan</li><li>Order recap</li><li>ProjectMusic server</li><li>ProjectFit archive</li></ul></article>
+
+  <article class="card small c-stream rise"><div class="txt">
+   <h3><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 2-5 2zM8 21h8"/></svg></span>ProjectStream</h3>
+   <p>A personal media server for my own videos and public-domain films. FastAPI, with tests that run on every push.</p>
+   <ul class="tags"><li>FastAPI</li><li>GitHub Actions</li></ul>
+   <div class="links"><a class="btn sm" href="https://github.com/MahendraDharma/ProjectStream">Read the code</a></div>
+  </div></article>
+ </div>
+</div></section>
+
+<section class="s" id="experience"><div class="w exp">
+ <div class="intro"><h2 class="rise">Engineering first</h2><p class="rise">Before software I worked on racing motorcycles, pumps and simulations. For my thesis I ran 156 molecular dynamics simulations of droplets hitting hot copper, within 10% of published studies.</p><div class="album" aria-hidden="true"><figure class="pic" data-i="5" style="--im:url(foto/brin.jpg)"><img src="foto/brin.jpg" alt="At the BRIN energy conversion laboratory, holding my manuscript on CO₂ capture in a packed column" loading="lazy"><figcaption>With my manuscript at BRIN</figcaption></figure><figure class="pic on" data-i="4" style="--im:url(foto/lkmm-juara.jpg)"><img src="foto/lkmm-juara.jpg" alt="Holding the 1st best group certificate from LKMM 2026 next to the jig" loading="lazy"><figcaption>1st best group, LKMM 2026</figcaption></figure><figure class="pic" data-i="0" style="--im:url(foto/tohoku-kampus.jpg)"><img src="foto/tohoku-kampus.jpg" alt="Tohoku University campus in Japan" loading="lazy"><figcaption>Tohoku University, Japan</figcaption></figure><figure class="pic" data-i="1" style="--im:url(foto/bri-danareksa.jpg)"><img src="foto/bri-danareksa.jpg" alt="With colleagues at BRI Danareksa Sekuritas" loading="lazy"><figcaption>BRI Danareksa Sekuritas</figcaption></figure><figure class="pic" data-i="2" style="--im:url(foto/pertamina-presentasi.jpg)"><img src="foto/pertamina-presentasi.jpg" alt="Presenting my internship report at Pertamina RU VI Balongan" loading="lazy"><figcaption>Presenting my report, Pertamina</figcaption></figure><figure class="pic" data-i="3" style="--im:url(foto/motorsport-body-aero.jpg)"><img src="foto/motorsport-body-aero.jpg" alt="Poster of the UI Motorsport body and aerodynamics team" loading="lazy"><figcaption>Body and aero team, UI Motorsport</figcaption></figure></div></div>
+ <ul class="rows">
+  <li class="rise" data-ph="4"><time>Aug to Dec 2026</time><div><b>Machine design project with PT MRT Jakarta</b><span>Built a jig for MRT Jakarta’s tread brake units (TBU) with my group, from design and drawings to simulation and manufacturing. We won 1st best group at LKMM 2026, the mechanical engineering design competition at UI</span><figure class="pic" data-i="4" style="--im:url(foto/lkmm-juara.jpg)"><img src="foto/lkmm-juara.jpg" alt="Holding the 1st best group certificate from LKMM 2026 next to the jig" loading="lazy"><figcaption>1st best group, LKMM 2026</figcaption></figure></div></li>
+  <li class="rise" data-ph="0"><time>2026</time><div><b>Tohoku University <span class="flag">Japan</span></b><span>Visiting research student, molecular dynamics</span><figure class="pic" data-i="0" style="--im:url(foto/tohoku-kampus.jpg)"><img src="foto/tohoku-kampus.jpg" alt="Tohoku University campus in Japan" loading="lazy"><figcaption>Tohoku University, Japan</figcaption></figure></div></li>
+  <li class="rise" data-ph="5"><time>2026</time><div><b>BRIN, national research agency</b><span>CO₂-capture equipment and flow simulation</span><figure class="pic" data-i="5" style="--im:url(foto/brin.jpg)"><img src="foto/brin.jpg" alt="At the BRIN energy conversion laboratory, holding my manuscript on CO₂ capture in a packed column" loading="lazy"><figcaption>With my manuscript at BRIN</figcaption></figure></div></li>
+  <li class="rise" data-ph="1"><time>2026</time><div><b>BRI Danareksa Sekuritas</b><span>Risk data processing</span><figure class="pic" data-i="1" style="--im:url(foto/bri-danareksa.jpg)"><img src="foto/bri-danareksa.jpg" alt="With colleagues at BRI Danareksa Sekuritas" loading="lazy"><figcaption>BRI Danareksa Sekuritas</figcaption></figure></div></li>
+  <li class="rise"><time>Since 2025</time><div><b>Research assistant, Universitas Indonesia</b><span>Molecular dynamics</span></div></li>
+  <li class="rise" data-ph="2"><time>2025</time><div><b>Pertamina RU VI Balongan</b><span>Vibration analysis of pumps and turbines</span><figure class="pic" data-i="2" style="--im:url(foto/pertamina-presentasi.jpg)"><img src="foto/pertamina-presentasi.jpg" alt="Presenting my internship report at Pertamina RU VI Balongan" loading="lazy"><figcaption>Presenting my report, Pertamina</figcaption></figure></div></li>
+  <li class="rise" data-ph="3"><time>2023 to 2025</time><div><b>UI Motorsport</b><span>Aerodynamics for an electric racing motorcycle, later vice manager</span><figure class="pic" data-i="3" style="--im:url(foto/motorsport-body-aero.jpg)"><img src="foto/motorsport-body-aero.jpg" alt="Poster of the UI Motorsport body and aerodynamics team" loading="lazy"><figcaption>Body and aero team, UI Motorsport</figcaption></figure></div></li>
+ </ul>
+</div></section>
+
+<section class="end" id="contact"><div class="dots" aria-hidden="true"><i style="left:6%;animation-delay:-1s;animation-duration:12s"></i><i style="left:14%;animation-delay:-6s;animation-duration:10s"></i><i style="left:23%;animation-delay:-3s;animation-duration:14s"></i><i style="left:31%;animation-delay:-8s;animation-duration:11s"></i><i style="left:42%;animation-delay:-2s;animation-duration:13s"></i><i style="left:50%;animation-delay:-9s;animation-duration:10s"></i><i style="left:58%;animation-delay:-5s;animation-duration:12s"></i><i style="left:67%;animation-delay:-0s;animation-duration:15s"></i><i style="left:75%;animation-delay:-7s;animation-duration:11s"></i><i style="left:83%;animation-delay:-4s;animation-duration:13s"></i><i style="left:91%;animation-delay:-10s;animation-duration:12s"></i><i style="left:96%;animation-delay:-2.5s;animation-duration:10s"></i></div><div class="w">
+ <h2 class="rise">Let’s talk.</h2>
+ <p class="rise">I graduate from Universitas Indonesia in January 2027. I speak Indonesian, English and Japanese at about N3 level. I use AI coding tools in my projects, and I test and study what they produce.</p>
+ <div class="ctas rise"><a class="btn primary" href="mailto:mahendradharmaputra20@gmail.com">mahendradharmaputra20@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/mahendradharmaputra/">LinkedIn</a></div>
+</div></section>
 </main>
+<footer><div class="w"><span>Mahendra Dharma Putra</span><a href="https://github.com/MahendraDharma">GitHub</a></div></footer>
 
-<footer class="wrap">
-  <h2>Get in touch</h2>
-  <p><a href="mailto:mahendradharmaputra20@gmail.com">mahendradharmaputra20@gmail.com</a></p>
-  <p>I speak Indonesian, English and some Japanese (JLPT N4).</p>
-  <p class="note">I use AI coding tools in my projects, and I test and study what they produce.</p>
-</footer>
-</body>
-</html>
+<script src="demo.js"></script>
+<script>
+(()=>{const hero=document.getElementById('hero');requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('ready')));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('main > :not(#hero) .rise, .facts .rise').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+if(calm)return;const fan=document.getElementById('fan'),st=document.getElementById('stage');
+fan.addEventListener('pointermove',e=>{const r=fan.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
+fan.addEventListener('pointerleave',()=>st.style.transform='')})();
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* headline words */
+const h=document.querySelector('h1');h.classList.remove('rise');let k=0;
+const split=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='wd';s.style.setProperty('--d',(k++*0.06)+'s');s.textContent=w;f.append(s)});c.replaceWith(f)}else split(c)});
+h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());split(h);
+/* count up */
+const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(calm)return;const t0=performance.now(),T=1400;(function f(t){const q=Math.min(1,(t-t0)/T),v=1-Math.pow(1-q,3);el.textContent=Math.round(n*v);if(q<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>{if(!calm)el.textContent='0';cu.observe(el)});
+/* rack lights */
+const rk=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rk.unobserve(e.target);[...e.target.children].forEach((li,i)=>setTimeout(()=>li.classList.add('on'),calm?0:250+i*280))}),{threshold:.5});
+document.querySelectorAll('.rack').forEach(r=>rk.observe(r));
+/* mobile swipe hint */
+const fan=document.getElementById('fan');if(!calm&&matchMedia('(max-width:640px)').matches){const nio=new IntersectionObserver(es=>{if(es[0].isIntersecting){fan.classList.add('nudge');nio.disconnect()}},{threshold:.6});nio.observe(fan);fan.addEventListener('pointerdown',()=>fan.classList.remove('nudge'),{once:true})}
+/* scroll-linked: progress bar, screenshot parallax, timeline */
+const prog=document.getElementById('prog'),shots=[...document.querySelectorAll('.shot,.wide .mini')],rows=document.querySelector('.rows'),lis=[...rows.children];
+let tick=false;const upd=()=>{tick=false;const vh=innerHeight,max=document.documentElement.scrollHeight-vh;prog.style.setProperty('--p',max>0?scrollY/max:0);
+ if(!calm)shots.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;s.style.setProperty('--py',(c*-28).toFixed(1)+'px')});
+ const rr=rows.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.65-rr.top)/rr.height));rows.style.setProperty('--tl',p.toFixed(3));lis.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top+30<vh*.65))};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+(()=>{const al=document.querySelector('.album');if(!al)return;const ps=[...al.children];let cur=4;
+const show=i=>{if(i===cur)return;cur=i;ps.forEach(p=>p.classList.toggle('on',+p.dataset.i===i))};
+const lis=[...document.querySelectorAll('.rows li[data-ph]')];
+lis.forEach(li=>li.addEventListener('pointerenter',()=>show(+li.dataset.ph)));
+let t=false;const upd=()=>{t=false;const y=innerHeight*.55;let pick=+lis[0].dataset.ph;lis.forEach(li=>{if(li.getBoundingClientRect().top<y)pick=+li.dataset.ph});show(pick)};
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
+
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('main h2:not(.end h2)').forEach(h=>{h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;hio.observe(h)});
+const nav=document.querySelector('nav'),links=[...document.querySelectorAll('nav ul a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const hero=document.getElementById('hero');
+let t2=false;const up2=()=>{t2=false;nav.classList.toggle('scrolled',scrollY>30);
+ const mid=innerHeight*.4;let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<mid)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;links.forEach((a,i)=>a.classList.toggle('cur',i===cur));
+ if(!calm){const h=hero.offsetHeight;hero.style.setProperty('--hs',Math.min(1,Math.max(0,scrollY/h)).toFixed(3))}};
+addEventListener('scroll',()=>{if(!t2){t2=true;requestAnimationFrame(up2)}},{passive:true});up2();
+if(calm||!fine)return;
+const g=document.getElementById('glow');let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy,run=false;
+const loop=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;g.style.transform=`translate(${gx}px,${gy}px)`;if(Math.abs(tx-gx)+Math.abs(ty-gy)>.5)requestAnimationFrame(loop);else run=false};
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+document.addEventListener('pointerleave',()=>g.classList.remove('on'));
+document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,k=c.classList.contains('wide')?3:5;c.classList.add('tilt');c.style.setProperty('--ry',(x*k).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*k).toFixed(2)+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');setTimeout(()=>c.classList.remove('tilt'),260)})});
+const em=document.querySelector('nav .btn');if(em){const txt=em.textContent,ch='abcdefghijklmnopqrstuvwxyz';let busy=false;em.addEventListener('pointerenter',()=>{if(busy)return;busy=true;let f=0;const id=setInterval(()=>{em.textContent=txt.split('').map((c,i)=>c===' '||i<f/2?c:ch[Math.random()*26|0]).join('');if(++f>txt.length*2){clearInterval(id);em.textContent=txt;busy=false}},28)})}
+})();
+</script>
+</body></html>
